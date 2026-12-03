@@ -10,12 +10,12 @@
     "bm:fix": "biome check --write",
   },
   "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": "x.x.x"
-    },
     "packageManager": {
       "name": "pnpm",
+      "version": "x.x.x"
+    },
+    "runtime": {
+      "name": "node",
       "version": "x.x.x"
     }
   },
