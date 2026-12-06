@@ -20,7 +20,7 @@ This file is shared across projects: a rule naming a technology applies only whe
 
 ## Editing
 
-- Before any edit to `CLAUDE.md`, `AGENTS.md`, or a file under `.claude/skills/`, `docs/references/` or `docs/agents/`, load `writing-for-agents`, and check each edit against it before proposing or making it.
+- Before editing `CLAUDE.md`, `AGENTS.md`, `.*/skills/`, `docs/references/` or `docs/agents/`, load `writing-for-agents` and check each edit against it before proposing or making it.
 - Write no comments; add a tool directive (e.g. a lint suppression) only on explicit instruction.
 - In Markdown, write each paragraph, bullet or table cell as one line, however long; break lines only between elements.
 - Whenever you have edited files Biome or ESLint check, run each tool's fixer on them (`biome check --write`, `eslint --fix`) before handing back to the user.
