@@ -20,7 +20,7 @@ This file is shared across projects: a rule naming a technology applies only whe
 
 ## Editing
 
-- Before editing CLAUDE.md, AGENTS.md, a skill, or a doc one of them points to, load `writing-for-agents`, and check each edit against it before proposing or making it.
+- Before any edit to `CLAUDE.md`, `AGENTS.md`, or a file under `.claude/skills/`, `docs/references/` or `docs/agents/`, load `writing-for-agents`, and check each edit against it before proposing or making it.
 - Write no comments; add a tool directive (e.g. a lint suppression) only on explicit instruction.
 - In Markdown, write each paragraph, bullet or table cell as one line, however long; break lines only between elements.
 - Whenever you have edited files Biome or ESLint check, run each tool's fixer on them (`biome check --write`, `eslint --fix`) before handing back to the user.
@@ -31,8 +31,7 @@ This file is shared across projects: a rule naming a technology applies only whe
 ## Commits
 
 - Before committing, load `commit-messages` and read `docs/references/committing.md`.
-- Never execute `git commit` on your own without explicit instruction. Commit directly to main (solo project, no feature branches); a cloud session commits to its session branch instead.
-- After a commit, stop and wait for the user's next instruction.
+- Never execute `git commit` on your own without explicit instruction.
 
 ## Shortcuts
 
