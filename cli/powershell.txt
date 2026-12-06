@@ -1,0 +1,1 @@
+$port = ; $names = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | ForEach-Object { (Get-Process -Id $_.OwningProcess).ProcessName } | Select-Object -Unique; if ($names) { $names | ForEach-Object { "Port $port is used by $_" } } else { "Port $port is free" }
