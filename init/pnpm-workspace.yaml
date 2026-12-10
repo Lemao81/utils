@@ -2,6 +2,7 @@
 # 10080 7 days
 # 20160 14 days
 minimumReleaseAge: 10080
+shellEmulator: true
 # sandbox linux x86_64
 supportedArchitectures:
   os: [current, linux]
