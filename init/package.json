@@ -1,5 +1,6 @@
 ...
   "scripts": {
+    -- general --
     "prepare": "git config core.hooksPath .githooks && git config core.createObject rename",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
@@ -8,6 +9,28 @@
     "bm:check:ci": "biome ci",
     "bm:check:dev": "biome check",
     "bm:fix": "biome check --write",
+    -- playwright --
+    "empty:ci-results": "node -e \"require('node:fs').rmSync('test-results/ci', { recursive: true, force: true })\"",
+    "gh:ci-run-id": "gh run list -w ci.yml -s failure -L 1 --json databaseId -q '.[0].databaseId'",
+    "gh:ci-results": "pnpm empty:ci-results && gh run download $(pnpm -s gh:ci-run-id) -n playwright-traces -D test-results/ci",
+    -- expo --
+    "android:run:dev": "run-s android:adb:reverse && EXPO_PACKAGER_PROXY_URL=http://localhost:8081 expo run:android",
+    "android:run:release": "APP_VARIANT=production run-s android:gradle:stop android:prebuild android:build:release android:gradle:stop && run-s android:prebuild",
+    "android:start:dev": "run-s android:adb:reverse && EXPO_PACKAGER_PROXY_URL=http://localhost:8081 expo start --android",
+    "android:adb:reverse": "adb reverse tcp:8081 tcp:8081",
+    "android:gradle:stop": "node -e \"require('fs').existsSync('android') && require('child_process').execSync(process.platform === 'win32' ? 'gradlew.bat --stop' : './gradlew --stop', { cwd: 'android', stdio: 'inherit' })\"",
+    "android:prebuild": "expo prebuild --clean --platform android",
+    "android:build:release": "expo run:android --variant release --no-bundler",
+    "android:uninstall:dev": "adb uninstall com.lemao81.<APP_NAME>.dev",
+    "android:uninstall:release": "adb uninstall com.lemao81.<APP_NAME>",
+    "android:reinstall:dev": "pnpm android:uninstall:dev || true && run-s android:gradle:stop android:prebuild android:run:dev",
+    "android:reinstall:release": "pnpm android:uninstall:release || true && pnpm android:run:release",
+    "ios:start:dev": "expo start --ios",
+    "start": "expo start",
+    "prebuild:clean": "expo prebuild --clean",
+    ...
+    "test:e2e": "node -e \"require('fs').rmSync('maestro-output',{recursive:true,force:true})\" && maestro test .maestro --debug-output maestro-output --flatten-debug-output",
+    "test:e2e:reset": "adb uninstall dev.mobile.maestro ; adb uninstall dev.mobile.maestro.test ; adb kill-server && adb start-server",
   },
   "devEngines": {
     "packageManager": {
