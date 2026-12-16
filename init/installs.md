@@ -6,6 +6,8 @@ pnpm dlx skills@latest add mattpocock/skills -s ask-matt -s codebase-design -s c
 
 pnpm dlx skills add https://github.com/chakra-ui/chakra-ui -s chakra-ui-builder -s chakra-ui-refactor -a claude-code --copy -y
 
+pnpm dlx skills add https://github.com/shadcn-ui/ui -s shadcn -a claude-code --copy -y
+
 ### Linter + Test
 
 #### General
