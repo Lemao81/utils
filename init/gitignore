@@ -13,6 +13,7 @@ modules/*/android/build/
 ANSWERS.md
 IDEAS.md
 RETRO.md
+REVIEW.md
 .notes.local.txt
 /maestro-output/
 /test-results/
