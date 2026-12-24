@@ -1,9 +1,12 @@
 import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig, globalIgnores } from 'eslint/config'
+<-- Expo
+import expo from 'eslint-plugin-expo'
+--->
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['.claude/skills/', 'dist/', 'src/theme/eject/']),
+  globalIgnores(['.claude/skills/', 'dist/', 'src/theme/eject/', '.expo/', 'android/', 'modules/*/android/']),
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts', '**/*.mjs'],
     plugins: { '@stylistic': stylistic },
@@ -57,4 +60,15 @@ export default defineConfig([
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
+  <-- Expo
+  {
+    files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+    plugins: { expo },
+    rules: {
+      'expo/no-dynamic-env-var': 'error',
+      'expo/no-env-var-destructuring': 'error',
+      'expo/use-dom-exports': 'error',
+    },
+  },                    
+  --->
 ])
