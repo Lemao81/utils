@@ -3,7 +3,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['dist/', 'src/theme/eject/', '.claude/skills/']),
+  globalIgnores(['.claude/skills/', 'dist/', 'src/theme/eject/']),
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts', '**/*.mjs'],
     plugins: { '@stylistic': stylistic },
