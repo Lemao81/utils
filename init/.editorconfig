@@ -1,0 +1,13 @@
+root = true
+
+[*.cs]
+trailing_comma_in_multiline_lists = true
+trailing_comma_in_singleline_lists = false
+csharp_blank_lines_before_control_transfer_statements = 1
+csharp_blank_lines_after_block_statements = 1
+csharp_blank_lines_after_multiline_statements = 1
+resharper_missing_blank_lines_highlighting = suggestion
+
+# noinspection EditorConfigKeyCorrectness
+# CA1873: Avoid potentially expensive logging                                                                             
+dotnet_diagnostic.CA1873.severity = none
