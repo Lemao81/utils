@@ -17,6 +17,7 @@ REVIEW.md
 TRIAGE.md
 .notes.local.txt
 /maestro-output/
+/phone-output/
 /test-results/
 /playwright-report/
 /blob-report/
