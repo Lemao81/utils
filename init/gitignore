@@ -22,3 +22,4 @@ TRIAGE.md
 /blob-report/
 /tests/e2e/.auth/
 .DS_Store
+.claude/logs/
