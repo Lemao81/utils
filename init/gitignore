@@ -9,7 +9,9 @@ obj/
 *.DotSettings.user
 /ios
 /android
+modules/*/android/.gradle/
 modules/*/android/build/
+modules/*/android/local.properties
 ANSWERS.md
 IDEAS.md
 RETRO.md
