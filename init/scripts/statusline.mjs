@@ -110,7 +110,10 @@ function renderDirectory(session) {
   const directory = session.workspace?.current_dir
 
   return directory
-    ? `${color256(253)}${directory.replace(/\/+$/, '').split('/').at(-1)}${RESET}`
+    ? `${color256(253)}${directory
+        .replace(/[\\/]+$/, '')
+        .split(/[\\/]/)
+        .at(-1)}${RESET}`
     : ''
 }
 
