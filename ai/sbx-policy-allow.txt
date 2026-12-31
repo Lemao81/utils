@@ -1,3 +1,6 @@
 sbx policy allow network learn.microsoft.com:443
 sbx policy allow network biomejs.dev:443
 sbx policy allow network ui.shadcn.com:443
+
+$domains = (Invoke-RestMethod https://api.github.com/meta).domains.actions_inbound.full_domains | Where-Object { $_ -like 'productionresultssa*.blob.core.windows.net' }
+sbx policy allow network ($domains -join ',')
