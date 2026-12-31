@@ -1,6 +1,6 @@
 ...
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks && git config core.createObject rename",
+    "prepare": "git config core.hooksPath .githooks && git config core.createObject rename && git add --chmod=+x .githooks",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "es:lint": "eslint .",
