@@ -11,7 +11,7 @@ pnpm dlx skills add https://github.com/shadcn-ui/ui -s shadcn -a claude-code --c
 ### Linter + Test
 
 #### General
-pnpm add -D -E @biomejs/biome @stylistic/eslint-plugin eslint typescript-eslint vitest
+pnpm add -D -E @biomejs/biome @stylistic/eslint-plugin eslint typescript-eslint vitest npm-run-all2
 
 #### Expo
-pnpm add -D -E @biomejs/biome @stylistic/eslint-plugin eslint eslint-plugin-expo typescript-eslint vitest npm-run-all2
+pnpm add -D -E @biomejs/biome @stylistic/eslint-plugin eslint typescript-eslint vitest npm-run-all2 eslint-plugin-expo
