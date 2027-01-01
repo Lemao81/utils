@@ -1,8 +1,8 @@
 import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig, globalIgnores } from 'eslint/config'
-<-- Expo
+<--- Expo
 import expo from 'eslint-plugin-expo'
---->
+---->
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
@@ -60,7 +60,7 @@ export default defineConfig([
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
-  <-- Expo
+  <--- Expo
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
     plugins: { expo },
@@ -70,5 +70,5 @@ export default defineConfig([
       'expo/use-dom-exports': 'error',
     },
   },                    
-  --->
+  ---->
 ])
